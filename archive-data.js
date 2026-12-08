@@ -1,0 +1,121 @@
+const categories = {
+  all: '全部',
+  locations: '地点',
+  people: '人物',
+  events: '重大事件',
+  abilities: '异能',
+  objects: '编号物件',
+  creatures: '编号异类',
+};
+
+const records = [
+  {
+    id: 'station', category: 'locations', name: '外环无名站', short: '无名站', status: '新增创意',
+    position: [71, 31], anomaly: true,
+    summary: '末班车在这里停过一次。市政地图查不到站名，行车记录却显示有人上车。',
+    body: '首次查阅线索来自外环末班车的开门记录。获救的乘客说，站台上还有人在等下一班车。刘照微从一张早于 001 元年的底图上找到对应坐标。',
+    relations: ['last-train', 'zhaowei', 'old-map', 'waiting-figure'],
+  },
+  {
+    id: 'gate-district', category: 'locations', name: '外环门区', short: '外环门区', status: '新增创意',
+    position: [84, 54],
+    summary: '新洛城与门外地域的交界。通勤线经过这里，门监测和居民出行常常互相牵制。',
+    body: '外环轨道接入旧城并通往中心医院。末班车异常停靠后，市政提出封线，门区居民要求继续搜索失踪者。',
+    relations: ['last-train', 'old-town', 'hospital'],
+  },
+  {
+    id: 'old-town', category: 'locations', name: '旧城', short: '旧城', status: '新增创意',
+    position: [51, 47],
+    summary: '老街、复苏前遗址和刘氏家藏交叠的城区。',
+    body: '刘家保存了一部分早于 001 元年的记录。公开它们可能改变外环门区的管辖依据，也让调查者有机会找到未登记的站台。',
+    relations: ['old-map', 'zhaowei', 'first-year'],
+  },
+  {
+    id: 'hospital', category: 'locations', name: '中心医院', short: '中心医院', status: '新增创意',
+    position: [28, 69],
+    summary: '末班车乘客的转送地点，也是日常医疗运输的重要节点。',
+    body: '当封线决定影响通往中心城的救护路线时，指挥方必须明确哪些区段仍可通行。',
+    relations: ['gate-district', 'last-train'],
+  },
+  {
+    id: 'zhaowei', category: 'people', name: '刘照微', status: '待完善设定',
+    summary: '汉室刘氏后裔。持梅花枪「横枝」，草案中担任新洛城应急防卫队队长。',
+    body: '她让队员在收队前把获救者的姓名念进记录仪。每次使用「留岁」都可能让她失去一段珍贵记忆，记录能告诉她发生过什么。',
+    relations: ['hengzhi', 'liusui', 'old-town', 'last-train'],
+  },
+  {
+    id: 'protagonist', category: 'people', name: '主角（姓名待定）', status: '待完善设定',
+    summary: '以星光为异能核心，能让星光在体外长成可活动的肢体。',
+    body: '外环救援中，他在留岁解除前托住车体。他的早期练习从控制抓握开始，随后才学会同时承重与做精细动作。',
+    relations: ['starlight', 'last-train', 'zhaowei'],
+  },
+  {
+    id: 'trench', category: 'events', name: '轩辕剑劈海', status: '已有设定',
+    era: '远古传说',
+    summary: '马里亚纳海沟可以是一剑劈出的地貌，剑名为轩辕剑。',
+    body: '这一传说为历史隐秘提供入口。轩辕剑斩的是海床、两界交界处还是一座旧门，留待定稿。',
+    relations: ['seven-suns', 'first-year'],
+  },
+  {
+    id: 'seven-suns', category: 'events', name: '七日凌空', status: '已有设定',
+    era: '复苏前后',
+    summary: '一轮真太阳与六道像太阳的核爆亮光同时出现。战争、坠星和开门的因果待定。',
+    body: '门开启后，灵气复苏，地球变大，门内外都有异常事物现身。可把扩大的地表与两界接入关联，具体机制仍是候选。',
+    relations: ['trench', 'first-year', 'old-map'],
+  },
+  {
+    id: 'first-year', category: 'events', name: '001 元年危机', status: '已有设定',
+    era: '001 元年',
+    summary: '两个人借助英灵物解决了一场重大危机。正篇约在七八百年后。',
+    body: '两人的身份、英灵物的来历，以及当时解决的究竟是哪一类门灾仍待确认。',
+    relations: ['seven-suns', 'old-map', 'last-train'],
+  },
+  {
+    id: 'last-train', category: 'events', name: '末班车多停了一站', status: '新增创意',
+    era: '正篇 · 第一卷草案',
+    summary: '末班车异常停车后脱轨。照微定住车体三秒，主角用星爪接力。',
+    body: '救援留下三条可追查的线索。行车记录里多出一站，获救者说站台上还有人，站址在 001 元年前的底图上已经存在。',
+    relations: ['station', 'zhaowei', 'protagonist', 'old-map'],
+  },
+  {
+    id: 'familiarity', category: 'abilities', name: '异能熟悉度', status: '已有设定',
+    summary: '越熟悉自己的异能，越能发挥力量。进度条是否进入正文仍待定。',
+    body: '可先用感知、复现、变用和受干扰时准确收放来记录成长。熟练度能提高精度，角色仍需要承担能力代价。',
+    relations: ['liusui', 'starlight'],
+  },
+  {
+    id: 'liusui', category: 'abilities', name: '留岁', status: '待完善设定',
+    summary: '刘照微的能力草案。定住物体三秒，代价是一段珍贵的记忆。',
+    body: '候选限制为用横枝接触一个非生命目标。重复施展时需要再次接触，也要再次承担记忆损失。',
+    relations: ['zhaowei', 'hengzhi', 'last-train'],
+  },
+  {
+    id: 'starlight', category: 'abilities', name: '星骸', status: '待完善设定',
+    summary: '风衣内衬的七枚星印化作关节，星光长成爪、短肢和贴身护甲。',
+    body: '星骸与主角共享触觉，受损会把疼痛传回身体。候选限制为每个活动关节占用一枚星印，远端支撑与护甲共同消耗这份能力。',
+    relations: ['protagonist', 'familiarity', 'last-train'],
+  },
+  {
+    id: 'old-map', category: 'objects', name: '外环旧底图', status: '新增创意',
+    number: '物-001', risk: '待评估',
+    summary: '年代早于 001 元年，却标有正篇中才出现在行车记录里的站址。',
+    body: '档案暂存的是一份坐标抄本。需要确认原图年代、标记的笔迹，以及持有者能否通过它再次找到无名站。',
+    relations: ['station', 'old-town', 'first-year', 'last-train'],
+  },
+  {
+    id: 'hengzhi', category: 'objects', name: '梅花枪「横枝」', status: '待完善设定',
+    number: '物-002', risk: '待评估',
+    summary: '乌黑合金长枪，枪缨处嵌老梅枝。其编号为网站草案。',
+    body: '持有人为刘照微。老梅枝是否为英灵物、横枝是否是留岁的触发条件，都还有待作者确认。',
+    relations: ['zhaowei', 'liusui'],
+  },
+  {
+    id: 'waiting-figure', category: 'creatures', name: '站台候车者', status: '新增创意',
+    number: '异-001', risk: '待评估',
+    summary: '获救乘客报告站内还有人在候车。身份与是否属于异类均未查明。',
+    body: '现存材料只有目击陈述和一次异常停靠记录。暂以异类线索登记，留待下一次进站调查。',
+    relations: ['station', 'last-train'],
+  },
+];
+
+const timelineIds = ['trench', 'seven-suns', 'first-year', 'last-train'];

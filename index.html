@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="新洛城档案。探索城市地图、人物、重大事件、时间线与编号档案。">
+<meta name="theme-color" content="#111c1f">
+<title>新洛城档案｜未来异能都市</title>
+<link rel="stylesheet" href="style.css">
+<script src="archive-data.js" defer></script>
+<script src="archive.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#map">跳到城市地图</a>
+<header class="top" id="top">
+  <div class="shell nav">
+    <a href="#top" class="brand"><span class="seal" aria-hidden="true">洛</span><span>新洛城档案<small>XINLUO ARCHIVE</small></span></a>
+    <nav aria-label="主要导航"><a href="#map">城市地图</a><a href="#records">档案索引</a><a href="#timeline">时间线</a></nav>
+    <a class="nav-doc" href="https://chatgpt.com/space/page_cbf6eb872fe881919acb4c9c33a84a3d">完整设定集</a>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="shell hero-content">
+      <p class="eyebrow">未来异能都市</p>
+      <h1 id="title">新洛城档案</h1>
+      <p class="lede">七日凌空之后，城市沿着门长大。如今，一趟末班车在地图之外停了一站。</p>
+    </div>
+  </section>
+  <section class="map-section shell" id="map" aria-labelledby="map-heading">
+    <div class="section-head">
+      <div><p class="eyebrow">从地点查起</p><h2 id="map-heading">城市地图</h2></div>
+      <p>选择地图标记，查看地点档案。</p>
+    </div>
+    <div class="map-layout">
+      <div class="map-frame">
+        <div class="map-art" id="map-art" aria-label="新洛城轨道与地点示意">
+          <canvas id="city-map" aria-hidden="true"></canvas>
+          <span class="north" aria-hidden="true">北 <span>↑</span></span>
+          <div id="map-pins"></div>
+        </div>
+        <div class="legend" aria-label="地图图例"><span><i></i>运营线路</span><span><i></i>异常停靠</span><span>地点位置为创作示意</span></div>
+      </div>
+      <article class="map-info" id="map-info" aria-live="polite"></article>
+    </div>
+  </section>
+  <section class="records-section" id="records" aria-labelledby="records-heading">
+    <div class="shell">
+      <div class="section-head"><div><p class="eyebrow">设定查询</p><h2 id="records-heading">档案索引</h2></div><p>按栏目浏览，或搜索名称、编号和关键词。</p></div>
+      <div class="record-tools">
+        <div class="filters" id="filters" role="group" aria-label="档案类别"></div>
+        <div class="record-inputs">
+          <label class="status-select"><span class="sr-only">筛选设定状态</span><select id="status"><option value="">全部设定状态</option><option>已有设定</option><option>待完善设定</option><option>新增创意</option></select></label>
+          <label class="search"><span class="sr-only">搜索档案</span><input type="search" id="search" placeholder="例如：星骸、外环、001"></label>
+        </div>
+      </div>
+      <p id="result-count" class="result-count" role="status"></p>
+      <div class="cards" id="archive-cards"></div>
+      <noscript><p>开启 JavaScript 即可操作城市地图和档案索引。<a href="https://chatgpt.com/space/page_cbf6eb872fe881919acb4c9c33a84a3d">阅读完整设定集</a></p></noscript>
+    </div>
+  </section>
+  <section class="timeline-section shell" id="timeline" aria-labelledby="timeline-heading">
+    <div class="section-head"><div><p class="eyebrow">从远古到正篇</p><h2 id="timeline-heading">大事时间线</h2></div><p>七日凌空与 001 元年的确切间隔待定。</p></div>
+    <ol class="timeline" id="timeline-list"></ol>
+  </section>
+</main>
+<footer><div class="shell"><span>新洛城档案 · 小说创作资料</span><a href="https://chatgpt.com/space/page_cbf6eb872fe881919acb4c9c33a84a3d">打开完整设定集</a></div></footer>
+</body>
+</html>
