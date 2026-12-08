@@ -151,3 +151,11 @@ footer .shell { display: flex; justify-content: space-between; gap: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.world-section { padding-top: clamp(2rem, 4vw, 4rem); }
+.world-figure { margin: 0; border: 1px solid var(--line); background: #172a2d; }
+.world-figure img { display: block; width: 100%; height: auto; }
+.world-figure figcaption { border-top: 1px solid var(--line); padding: 0.8rem 1rem; }
+.world-figure ol { display: flex; flex-wrap: wrap; gap: 0.6rem 2.4rem; margin: 0; padding-left: 1.3rem; }
+.world-figure li { flex: 1 1 16rem; }
+.world-source { margin: 0.65rem 0 0; font-size: 0.875rem; }

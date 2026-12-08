@@ -15,8 +15,7 @@
 <header class="top" id="top">
   <div class="shell nav">
     <a href="#top" class="brand"><span class="seal" aria-hidden="true">洛</span><span>新洛城档案<small>XINLUO ARCHIVE</small></span></a>
-    <nav aria-label="主要导航"><a href="#map">城市地图</a><a href="#records">档案索引</a><a href="#timeline">时间线</a></nav>
-    <a class="nav-doc" href="https://chatgpt.com/space/page_cbf6eb872fe881919acb4c9c33a84a3d">完整设定集</a>
+    <nav aria-label="主要导航"><a href="#world-map">世界地图</a><a href="#map">城市地图</a><a href="#records">档案索引</a><a href="#timeline">时间线</a></nav>
   </div>
 </header>
 <main>
@@ -26,6 +25,19 @@
       <h1 id="title">新洛城档案</h1>
       <p class="lede">七日凌空之后，城市沿着门长大。如今，一趟末班车在地图之外停了一站。</p>
     </div>
+  </section>
+  <section class="world-section shell" id="world-map" aria-labelledby="world-heading">
+    <div class="section-head"><h2 id="world-heading">复苏后的世界</h2><p>以现代地球为底图，标注七日凌空后的虚构地貌。</p></div>
+    <figure class="world-figure">
+      <img src="./world-map.svg" width="900" height="450" alt="世界大陆轮廓。标记 1 位于马里亚纳海沟，标记 2 位于西太平洋。">
+      <figcaption>
+        <ol>
+          <li><strong>马里亚纳海沟</strong>。沿现实海沟绘出复苏后的裂隙，呼应轩辕剑传说。</li>
+          <li><strong>西太平洋新生群岛</strong>。复苏后新增的虚构陆地，位置和轮廓为创作草案。</li>
+        </ol>
+        <p class="world-source">大陆轮廓来自 <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a>。<a href="#map">查看新洛城城市地图</a></p>
+      </figcaption>
+    </figure>
   </section>
   <section class="map-section shell" id="map" aria-labelledby="map-heading">
     <div class="section-head">
@@ -56,7 +68,7 @@
       </div>
       <p id="result-count" class="result-count" role="status"></p>
       <div class="cards" id="archive-cards"></div>
-      <noscript><p>开启 JavaScript 即可操作城市地图和档案索引。<a href="https://chatgpt.com/space/page_cbf6eb872fe881919acb4c9c33a84a3d">阅读完整设定集</a></p></noscript>
+      <noscript><p>开启 JavaScript 即可操作城市地图和档案索引。</p></noscript>
     </div>
   </section>
   <section class="timeline-section shell" id="timeline" aria-labelledby="timeline-heading">
@@ -64,6 +76,6 @@
     <ol class="timeline" id="timeline-list"></ol>
   </section>
 </main>
-<footer><div class="shell"><span>新洛城档案 · 小说创作资料</span><a href="https://chatgpt.com/space/page_cbf6eb872fe881919acb4c9c33a84a3d">打开完整设定集</a></div></footer>
+<footer><div class="shell"><span>新洛城档案 · 小说创作资料</span></div></footer>
 </body>
 </html>
